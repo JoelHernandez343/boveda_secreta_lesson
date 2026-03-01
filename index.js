@@ -3,31 +3,49 @@ import { execSync } from "child_process";
 import chalk from "chalk";
 import ora from "ora";
 import chalkAnimation from "chalk-animation";
+import figlet from "figlet";
 
-// Función auxiliar para crear pausas dramáticas
+// Función auxiliar para crear pausas dramáticas y cascada visual
 const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function ejecutarMision() {
   console.clear();
-  console.log();
-  // Animación de carga inicial
-  const spinner = ora("Conectando con el servidor central de la Bóveda...").start();
-  await esperar(1500);
-  spinner.stop(); // Detenemos el spinner para imprimir la lista limpia
 
-  console.log(chalk.cyan("\n========================================="));
-  console.log(chalk.bgBlue.white.bold("   SISTEMA DE SEGURIDAD: BÓVEDA SECRETA  "));
+  // Generar el título principal con Figlet (fuente 'Slant' se ve genial)
+  try {
+    const tituloIntro = figlet.textSync("Bóveda\nSecreta", {
+      font: "Slant",
+      horizontalLayout: "default",
+      verticalLayout: "default",
+      width: 80,
+      whitespaceBreak: true,
+    });
+    console.log(chalk.blue.bold(tituloIntro));
+  } catch (err) {
+    // Fallback si figlet falla
+    console.log(chalk.blue.bold("\n--- BOVEDA SECRETA ---\n"));
+  }
+
+  console.log(chalk.cyan("========================================="));
+  console.log(chalk.bgBlue.white.bold("       CONSOLA DE ACCESO CENTRAL       "));
   console.log(chalk.cyan("=========================================\n"));
 
+  // Animación de carga inicial breve
+  const spinner = ora(chalk.gray("Conectando...")).start();
+  await esperar(1200);
+  spinner.stop();
+
   console.log(chalk.gray("Iniciando escaneo de requisitos...\n"));
-  await esperar(800);
+  await esperar(1000);
+
+  // --- LISTA DE VERIFICACIÓN PROGRESIVA ---
 
   // PASO 1: Carpeta credenciales
   if (!fs.existsSync("./credenciales")) {
     console.log(chalk.red('✖ Paso 1: Carpeta "credenciales"'));
     console.log(chalk.yellow("\n💡 PISTA DEL SISTEMA:"));
-    console.log(chalk.white("   Utiliza el comando para crear carpetas y crea una llamada ") + chalk.cyan("credenciales") + chalk.white("."));
-    console.log(chalk.gray("   Luego, vuelve a intentar conectarte con: node boveda.js\n"));
+    console.log(chalk.white("   Usa el comando para crear carpetas y crea una llamada ") + chalk.cyan("credenciales") + chalk.white("."));
+    console.log(chalk.gray("   Luego, vuelve a intentarlo con: node boveda.js\n"));
     process.exit();
   }
   console.log(chalk.green('✔ Paso 1: Carpeta "credenciales" encontrada.'));
@@ -65,10 +83,10 @@ async function ejecutarMision() {
     console.log(chalk.gray('   Ejemplo: echo "12345" > credenciales/tarjeta.txt\n'));
     process.exit();
   }
-  console.log(chalk.green("✔ Paso 3: Banda magnética de la tarjeta configurada."));
+  console.log(chalk.green("✔ Paso 3: Banda magnética configurada."));
   await esperar(1000);
 
-  // Obtener nombre del usuario real para validar el paso 5
+  // Obtener nombre del usuario real
   let usuarioEsperado = "Agente";
 
   try {
@@ -99,7 +117,7 @@ async function ejecutarMision() {
   if (contenidoId === "") {
     console.log(chalk.red("✖ Paso 5: Firmar la identificación"));
     console.log(chalk.yellow("\n💡 PISTA MÁGICA:"));
-    console.log(chalk.white("   Guarda el resultado de un comando en tu archivo para firmarlo con tu nombre de usuario."));
+    console.log(chalk.white("   Guarda el resultado de un comando en tu archivo para firmarlo."));
     console.log(chalk.gray("   Intenta esto: whoami > credenciales/identificacion.txt\n"));
     process.exit();
   } else if (!contenidoId.toLowerCase().includes(usuarioEsperado.toLowerCase())) {
@@ -111,20 +129,35 @@ async function ejecutarMision() {
   console.log(chalk.green(`✔ Paso 5: Identidad confirmada (${usuarioEsperado}).`));
   await esperar(1000);
 
-  // ¡VICTORIA!
-  console.log("\n" + chalk.yellow("Desbloqueando la bóveda..."));
-  await esperar(1500);
+  // --- ¡VICTORIA! ---
+  console.log("\n" + chalk.yellow("Validando credenciales finales..."));
+  await esperar(1200);
   console.clear();
 
-  // Animación de texto que cambia de colores
-  const animacion = chalkAnimation.rainbow("\n🔓 ¡ACCESO CONCEDIDO A LA BÓVEDA SECRETA! 🔓\n");
+  try {
+    const tituloVictoria = figlet.textSync("ACCESO CONCEDIDO", {
+      font: "Standard",
+      horizontalLayout: "default",
+      verticalLayout: "default",
+    });
+    const animacion = chalkAnimation.rainbow("\n" + tituloVictoria + "\n");
+    await esperar(4000);
+    animacion.stop();
+  } catch (err) {
+    console.log(chalk.green.bold("\n🔓 ¡ACCESO CONCEDIDO A LA BÓVEDA SECRETA! 🔓\n"));
+    await esperar(2000);
+  }
 
-  await esperar(3000); // Dejamos que la animación corra unos segundos
-  animacion.stop(); // Detenemos la animación para poder imprimir lo siguiente
+  console.log(chalk.bgGreen.black(" Misión Completada  "));
+  console.log(chalk.white("\nHas dominado el uso de archivos, carpetas y la redirección de flujos en la terminal.\n"));
 
-  console.log(chalk.bgGreen.black("\n Misión Completada "));
-  console.log(chalk.white("Has dominado la creación de archivos, carpetas y la redirección de flujos en la terminal."));
-  console.log(chalk.cyan.bold("\nSiguiente misión: ") + chalk.white("Abre tu editor de código escribiendo ") + chalk.bgWhite.black(" code . "));
+  // --- LA FRASE SECRETA ---
+  console.log(chalk.yellow("========================================="));
+  console.log(chalk.yellow("🔓   FRASE SECRETA DESBLOQUEADA   🔓"));
+  console.log(chalk.magenta.bold.italic('      "Kirby le gana a Link"      '));
+  console.log(chalk.yellow("=========================================\n"));
+
+  console.log(chalk.cyan.bold("Siguiente misión: ") + chalk.white("Abre tu editor de código escribiendo ") + chalk.bgWhite.black(" code . "));
   console.log("\n");
 }
 
