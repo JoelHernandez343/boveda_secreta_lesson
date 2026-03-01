@@ -49,7 +49,7 @@ async function ejecutarMision() {
     process.exit();
   }
   console.log(chalk.green('✔ Paso 1: Carpeta "credenciales" encontrada.'));
-  await esperar(1000); // Pequeña pausa para efecto visual
+  await esperar(300);
 
   // PASO 2: Archivo tarjeta.txt
   const rutaTarjeta = "./credenciales/tarjeta.txt";
@@ -71,16 +71,15 @@ async function ejecutarMision() {
   // PASO 3: Contenido de tarjeta.txt
   const contenidoTarjeta = fs.readFileSync(rutaTarjeta, "utf-8").trim();
   if (contenidoTarjeta === "") {
-    console.log(chalk.red("✖ Paso 3: Configurar la banda magnética de la tarjeta"));
-    console.log(chalk.yellow("\n💡 PISTA DEL SISTEMA:"));
+    console.log(chalk.red("✖ Paso 3: Configurar banda magnética de la tarjeta"));
+    console.log(chalk.yellow("\n💡 PISTA DEL SISTEMA (Tienes 2 opciones):"));
+    console.log(chalk.white("   Opción A (Terminal): Inyecta texto usando ") + chalk.cyan('echo "12345" > credenciales/tarjeta.txt'));
     console.log(
-      chalk.white("   Inyecta un código en la tarjeta usando ") +
-        chalk.cyan("echo") +
-        chalk.white(" y el símbolo ") +
-        chalk.cyan(">") +
-        chalk.white("."),
+      chalk.white("   Opción B (Editor): Escribe ") +
+        chalk.cyan("code credenciales/tarjeta.txt") +
+        chalk.white(" para abrirlo en VS Code, escribe algo, guarda (Cmd+S) y cierra."),
     );
-    console.log(chalk.gray('   Ejemplo: echo "12345" > credenciales/tarjeta.txt\n'));
+    console.log(chalk.gray("\n   Después de usar alguna de las opciones, ejecuta de nuevo: node boveda.js\n"));
     process.exit();
   }
   console.log(chalk.green("✔ Paso 3: Banda magnética configurada."));
@@ -110,20 +109,28 @@ async function ejecutarMision() {
     process.exit();
   }
   console.log(chalk.green('✔ Paso 4: Documento "identificacion.txt" detectado.'));
-  await esperar(1000);
+  await esperar(300);
 
-  // PASO 5: Contenido de identificacion.txt
+  // PASO 5: Contenido de identificacion.txt (Firma, con opción de VS Code)
   const contenidoId = fs.readFileSync(rutaId, "utf-8").trim();
   if (contenidoId === "") {
     console.log(chalk.red("✖ Paso 5: Firmar la identificación"));
-    console.log(chalk.yellow("\n💡 PISTA MÁGICA:"));
-    console.log(chalk.white("   Guarda el resultado de un comando en tu archivo para firmarlo."));
-    console.log(chalk.gray("   Intenta esto: whoami > credenciales/identificacion.txt\n"));
+    console.log(chalk.yellow("\n💡 PISTA MÁGICA (Tienes 2 opciones):"));
+    console.log(
+      chalk.white("   Opción A (Terminal): Guarda tu usuario directamente usando ") + chalk.cyan("whoami > credenciales/identificacion.txt"),
+    );
+    console.log(
+      chalk.white("   Opción B (Editor): Ejecuta ") +
+        chalk.cyan("code credenciales/identificacion.txt") +
+        chalk.white(", escribe tu nombre de agente (") +
+        chalk.green(usuarioEsperado) +
+        chalk.white("), guarda y cierra.\n"),
+    );
     process.exit();
   } else if (!contenidoId.toLowerCase().includes(usuarioEsperado.toLowerCase())) {
     console.log(chalk.red(`✖ Paso 5: Impostor detectado. El nombre no coincide con ${usuarioEsperado}.`));
     console.log(chalk.yellow("\n💡 PISTA:"));
-    console.log(chalk.white("   Asegúrate de inyectar el usuario correcto en el archivo.\n"));
+    console.log(chalk.white("   Asegúrate de inyectar o escribir el usuario correcto en el archivo.\n"));
     process.exit();
   }
   console.log(chalk.green(`✔ Paso 5: Identidad confirmada (${usuarioEsperado}).`));
@@ -149,7 +156,7 @@ async function ejecutarMision() {
   }
 
   console.log(chalk.bgGreen.black(" Misión Completada  "));
-  console.log(chalk.white("\nHas dominado el uso de archivos, carpetas y la redirección de flujos en la terminal.\n"));
+  console.log(chalk.white("\nHas dominado el uso de archivos, carpetas, redirección y el editor en la terminal.\n"));
 
   // --- LA FRASE SECRETA ---
   console.log(chalk.yellow("========================================="));
@@ -157,7 +164,7 @@ async function ejecutarMision() {
   console.log(chalk.magenta.bold.italic('      "Kirby le gana a Link"      '));
   console.log(chalk.yellow("=========================================\n"));
 
-  console.log(chalk.cyan.bold("Siguiente misión: ") + chalk.white("Abre tu editor de código escribiendo ") + chalk.bgWhite.black(" code . "));
+  console.log(chalk.cyan.bold("Misión Final: ") + chalk.white("Abre todo el proyecto en tu editor escribiendo ") + chalk.bgWhite.black(" code . "));
   console.log("\n");
 }
 
