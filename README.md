@@ -24,7 +24,7 @@ cd proyectos_secreta
 Clonen el repositorio:
 
 ```Bash
-git clone <URL-DE-TU-REPOSIORIO>
+git clone https://github.com/JoelHernandez343/boveda_secreta_lesson
 cd boveda-secreta
 ```
 
